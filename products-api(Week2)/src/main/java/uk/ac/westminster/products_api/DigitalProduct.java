@@ -1,8 +1,9 @@
 package uk.ac.westminster.products_api;
 
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable {
     private String downloadUrl;
     private double fileSizeMB;
+    private double discountRate;
 
     // no-arg constructor — Jackson needs this to build
     // an object from an incoming JSON request body
@@ -31,5 +32,26 @@ public class DigitalProduct extends Product {
 
     public void setFileSizeMB(double fileSizeMB) {
         this.fileSizeMB = fileSizeMB;
+    }
+
+    //tutorial 5 code
+    @Override
+    public String getSummary() {
+        return "Digital: " + getName()
+                + " | Download: " + downloadUrl;
+    }
+
+    //discount
+    @Override
+    public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount must be between 0 and 20%");
+        }
+        this.discountRate = rate;
+    }
+
+    @Override
+    public double getDiscountedPrice() {
+        return getPrice() * (1 - discountRate);
     }
 }

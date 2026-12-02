@@ -35,6 +35,14 @@ public class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
+    }
+
+    //tutorial 5
+    public String getSummary() {
+        return getName() + " — £" + getPrice();
     }
 }

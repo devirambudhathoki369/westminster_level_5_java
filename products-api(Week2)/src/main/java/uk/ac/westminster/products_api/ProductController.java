@@ -1,6 +1,5 @@
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,17 +12,20 @@ import java.util.List;
 
 @RestController
 public class ProductController {
-    @Autowired
-    private ProductService productService;
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products")
     public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+        return productService.findAll();
     }
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
 
     @DeleteMapping("/products/{id}")
@@ -39,12 +41,12 @@ public class ProductController {
     // postmapping of a digital product
     @PostMapping("/products/digital")
     public Product createDigitalProduct(@RequestBody DigitalProduct digitalProduct) {
-        return productService.createDigitalProduct(digitalProduct);
+        return productService.addProduct(digitalProduct);
     }
 
     // postmapping of a physical product
     @PostMapping("/products/physical")
     public Product createPhysicalProduct(@RequestBody PhysicalProduct physicalProduct) {
-        return productService.createPhysicalProduct(physicalProduct);
+        return productService.addProduct(physicalProduct);
     }
 }
