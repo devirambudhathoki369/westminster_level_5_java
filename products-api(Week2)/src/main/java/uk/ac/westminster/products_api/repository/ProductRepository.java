@@ -1,8 +1,11 @@
-package uk.ac.westminster.products_api;
+package uk.ac.westminster.products_api.repository;
+
+import uk.ac.westminster.products_api.Product;
 
 import java.util.List;
 import java.util.Optional;
 
+// contract only - says what storage does, not how
 public interface ProductRepository {
     List<Product> findAll();
 

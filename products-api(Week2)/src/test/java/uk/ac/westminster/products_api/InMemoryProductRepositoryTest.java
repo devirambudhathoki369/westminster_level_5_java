@@ -2,6 +2,7 @@ package uk.ac.westminster.products_api;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import uk.ac.westminster.products_api.repository.InMemoryProductRepository;
 
 import static org.junit.jupiter.api.Assertions.*;
 

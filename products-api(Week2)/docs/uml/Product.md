@@ -37,25 +37,47 @@ classDiagram
     }
 
     class ProductService {
-        -products : List<Product>
-        -nextId : Long
-        +getAllProducts() : List<Product>
+        -repository : ProductRepository
+        +ProductService(repository : ProductRepository)
+        +findAll() : List<Product>
+        +findById(id : Long) : Product
         +addProduct(product : Product) : Product
-        +getProductById(id : Long) : Optional<Product>
         +deleteProduct(id : Long) : void
         +findByName(name : String) : List<Product>
     }
 
+    class ProductRepository {
+        <<interface>>
+        +findAll() : List<Product>
+        +findById(id : Long) : Optional<Product>
+        +save(product : Product) : Product
+        +delete(id : Long) : void
+    }
+
+    class InMemoryProductRepository {
+        -store : Map<Long, Product>
+        -nextId : Long
+        +InMemoryProductRepository()
+        +findAll() : List<Product>
+        +findById(id : Long) : Optional<Product>
+        +save(product : Product) : Product
+        +delete(id : Long) : void
+    }
+
     class ProductController {
         -productService : ProductService
+        +ProductController(productService : ProductService)
         +getAllProducts() : List<Product>
         +getProductById(id : Long) : Product
         +deleteProduct(id : Long) : void
         +search(name : String) : List<Product>
+        +createDigitalProduct(digitalProduct : DigitalProduct) : Product
+        +createPhysicalProduct(physicalProduct : PhysicalProduct) : Product
     }
 
     Product <|-- DigitalProduct
     Product <|-- PhysicalProduct
-    ProductService o-- Product
-    ProductController --> ProductService
+    ProductRepository <|.. InMemoryProductRepository
+    ProductController ..> ProductService
+    ProductService ..> ProductRepository
 ```
