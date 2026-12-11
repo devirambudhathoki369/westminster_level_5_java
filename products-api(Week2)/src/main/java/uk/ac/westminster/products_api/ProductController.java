@@ -38,6 +38,11 @@ public class ProductController {
         return productService.findByName(name);
     }
 
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
+    }
+
     // postmapping of a digital product
     @PostMapping("/products/digital")
     public Product createDigitalProduct(@RequestBody DigitalProduct digitalProduct) {

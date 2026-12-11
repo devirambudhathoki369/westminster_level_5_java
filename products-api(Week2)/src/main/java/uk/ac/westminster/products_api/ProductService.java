@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import uk.ac.westminster.products_api.exception.ProductNotFoundException;
 import uk.ac.westminster.products_api.repository.ProductRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -37,5 +38,15 @@ public class ProductService {
         return repository.findAll().stream()
                 .filter(p -> p.getName() != null && p.getName().contains(name))
                 .toList();
+    }
+
+    //tutorial 5
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+
+        for (Product p : repository.findAll()) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
     }
 }
