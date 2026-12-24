@@ -1,0 +1,15 @@
+@startuml
+title POST /products/digital
+
+actor Client
+participant "ProductController" as C
+participant "ProductService" as S
+participant "ProductRepository" as R
+
+Client -> C : POST /products/digital {name, price, downloadUrl, fileSizeMB}
+C -> S : addProduct(digitalProduct)
+S -> R : save(product)
+R -->> S : savedProduct (id assigned)
+S -->> C : savedProduct
+C -->> Client : 201 Created {id, name, price, ...}
+@enduml
